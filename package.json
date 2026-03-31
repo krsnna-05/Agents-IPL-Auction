@@ -1,0 +1,29 @@
+{
+  "name": "ipl_auction_agent_play",
+  "version": "1.0.0",
+  "description": "A **multi-agent auction simulation engine** that models an IPL-style player auction using **TypeScript, Node.js, and local AI agents**.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon --watch '**/*.ts' --exec 'ts-node' ./index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/krsnna-05/Agents-IPL-Auction.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/krsnna-05/Agents-IPL-Auction/issues"
+  },
+  "homepage": "https://github.com/krsnna-05/Agents-IPL-Auction#readme",
+  "dependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.2"
+  }
+}
