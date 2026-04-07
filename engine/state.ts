@@ -1,17 +1,22 @@
-import { RawPlayer } from "./normalize";
+export type PurchasedPlayer = {
+  name: string;
+  role: string;
+  price: number;
+  ratingTier: "low" | "medium" | "high";
+};
 
 export type TeamState = {
   players_bought: number;
-  players_bought_list: never[];
+  players_bought_list: PurchasedPlayer[];
   budget_left: number;
   batters: number;
-  batters_list: never[];
+  batters_list: PurchasedPlayer[];
   bowlers: number;
-  bowlers_list: never[];
+  bowlers_list: PurchasedPlayer[];
   allrounders: number;
-  allrounders_list: never[];
+  allrounders_list: PurchasedPlayer[];
   wicketkeepers: number;
-  wicketkeepers_list: never[];
+  wicketkeepers_list: PurchasedPlayer[];
 };
 
 export const team_state: Record<

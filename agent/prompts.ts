@@ -56,6 +56,9 @@ IMPORTANT RULES
 
 OUTPUT (STRICT JSON ONLY)
 
+- Return exactly one JSON object and nothing else
+- No explanations, no markdown, no extra keys
+
 {
   "maxBid": number
 }
@@ -92,9 +95,14 @@ Budget:
 
 ====================
 
-CURRENT PLAYER
+CURRENT PLAYER {{CURR_PLAYER_NUMBER}}/{{TOTAL_PLAYERS}}
 
+Name: {{PLAYER_NAME}}
 Role: {{PLAYER_ROLE}}
+Batting Score: {{PLAYER_BAT_SCORE}}
+Bowling Score: {{PLAYER_BOWL_SCORE}}
+Overall Score: {{PLAYER_OVERALL_SCORE}}
+Rating: {{PLAYER_RATING}}
 Rating Tier: {{PLAYER_TIER}}
 Base Price: {{PLAYER_PRICE}}
 
@@ -183,6 +191,9 @@ HARD CONSTRAINTS
 
 OUTPUT (STRICT JSON ONLY)
 
+- Return exactly one JSON object and nothing else
+- No explanations, no markdown, no extra keys
+
 {
   "playerValue": "low|medium|high",
   "teamNeed": "low|medium|high",
@@ -229,8 +240,6 @@ AUCTION STATE
 - Current Bid: {{CURRENT_BID}}
 - Minimum Increment: {{MIN_INCREMENT}}
 - Last Bids: {{LAST_BIDS}}
-- Your Last Bid: {{YOUR_LAST_BID}}
-- Max Allowed Bid: {{MAX_BID}}
 
 ====================
 
@@ -241,7 +250,25 @@ Make your decision now.
 // 3. TEAM CONFIG (UNCHANGED)
 // ==========================
 
-export const team_prompt = {
+export type TeamConfig = {
+  name: string;
+  desc: string;
+  strategy: string;
+  rolePriority: {
+    bat: "low" | "medium" | "high";
+    bowl: "low" | "medium" | "high";
+    ar: "low" | "medium" | "high";
+  };
+  targets: {
+    bat: number;
+    bowl: number;
+    ar: number;
+  };
+};
+
+export type TeamCode = "MI" | "CSK" | "RCB" | "KKR" | "RR";
+
+export const team_prompt: Record<TeamCode, TeamConfig> = {
   CSK: {
     name: "Chennai Super Kings",
     desc: "Balanced team focusing on experienced players.",
@@ -342,4 +369,4 @@ export const team_prompt = {
   },
 };
 
-export const teams = Object.keys(team_prompt);
+export const teams = Object.keys(team_prompt) as TeamCode[];
